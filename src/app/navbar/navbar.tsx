@@ -1,16 +1,19 @@
-import { ButtonExit, TituloWeb } from './components/components'
+import { AppTitle, ExitButton } from './components/components'
 
 export function Navbar() {
   return (
-    <div className="flex flex-col">
-      <header className="sticky top-0 z-10 mt-3 flex w-full items-center justify-between bg-white px-6">
-        <TituloWeb text="Save Money" />
+    <div className="mx-auto flex w-full max-w-6xl flex-col px-4 pt-5 sm:px-6">
+      <header className="sticky top-4 z-20 flex w-full items-center justify-between rounded-2xl border border-color3/15 bg-color5/85 px-5 py-3 shadow-[0_10px_30px_-18px_rgba(18,25,41,0.55)] backdrop-blur">
+        <div className="flex items-center gap-2">
+          <AppTitle />
+        </div>
         <nav className="flex items-center gap-4">
-          <h1 className="text-lg font-semibold text-black">Usuario</h1>
-          <ButtonExit text="Salir" />
+          <h1 className="text-sm font-semibold uppercase tracking-[0.08em] text-color4">
+            Usuario
+          </h1>
+          <ExitButton />
         </nav>
       </header>
-      <hr className="border-b border-gray-200 mt-3" />
     </div>
   )
 }

@@ -1,19 +1,15 @@
-type ButtonExitProps = {
-  text: string
-}
-
-type TituloWebProps = {
-  text: string
-}
-
-export function ButtonExit({ text }: ButtonExitProps) {
+export function ExitButton() {
   return (
-    <button className="text-white flex bg-red-500 rounded-lg px-4 py-2">
-      {text}
+    <button className="inline-flex items-center rounded-xl border border-color3/20 bg-color3 px-4 py-2 text-sm font-semibold text-color5 transition hover:-translate-y-0.5 hover:bg-color1 hover:text-color3">
+      Salir
     </button>
   )
 }
 
-export function TituloWeb({ text }: TituloWebProps) {
-  return <h1 className="text-2xl font-bold text-black">{text}</h1>
+export function AppTitle() {
+  return (
+    <h1 className="text-2xl font-black uppercase tracking-[0.12em] text-color3">
+      Save Money
+    </h1>
+  )
 }
