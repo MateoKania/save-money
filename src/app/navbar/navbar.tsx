@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import { AppTitle, ExitButton } from './components/components'
 
 export function Navbar() {
@@ -7,10 +9,19 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <AppTitle />
         </div>
-        <nav className="flex items-center gap-4">
-          <h1 className="text-sm font-semibold uppercase tracking-[0.08em] text-color4">
-            Usuario
-          </h1>
+        <nav className="flex items-center gap-2 sm:gap-3">
+          <Link
+            href="/login"
+            className="rounded-xl border border-color3/20 bg-white/70 px-3 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-color3 transition hover:-translate-y-0.5 hover:border-color1 hover:text-color1 sm:text-sm"
+          >
+            Login
+          </Link>
+          <Link
+            href="/registro"
+            className="rounded-xl border border-color3/20 bg-white/70 px-3 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-color3 transition hover:-translate-y-0.5 hover:border-color1 hover:text-color1 sm:text-sm"
+          >
+            Registro
+          </Link>
           <ExitButton />
         </nav>
       </header>

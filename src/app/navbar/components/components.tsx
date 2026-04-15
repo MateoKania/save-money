@@ -1,15 +1,23 @@
+import Link from 'next/link'
+
 export function ExitButton() {
   return (
-    <button className="inline-flex items-center rounded-xl border border-color3/20 bg-color3 px-4 py-2 text-sm font-semibold text-color5 transition hover:-translate-y-0.5 hover:bg-color1 hover:text-color3">
+    <Link
+      href="/login"
+      className="inline-flex items-center rounded-xl border border-color3/20 bg-color3 px-4 py-2 text-sm font-semibold text-color5 transition hover:-translate-y-0.5 hover:bg-color1 hover:text-color3"
+    >
       Salir
-    </button>
+    </Link>
   )
 }
 
 export function AppTitle() {
   return (
-    <h1 className="text-2xl font-black uppercase tracking-[0.12em] text-color3">
+    <Link
+      href="/"
+      className="text-2xl font-black uppercase tracking-[0.12em] text-color3 transition hover:text-color1"
+    >
       Save Money
-    </h1>
+    </Link>
   )
 }

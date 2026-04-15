@@ -4,16 +4,22 @@ import { useState } from 'react'
 
 import { DashboardSummary } from './components/dashboard-summary'
 import { DashboardTabs } from './components/dashboard-tabs'
+import { MonthlyExpensesSummary } from './components/monthly-expenses-summary'
 import { ExpensesPanel } from './components/gastos/panel'
 import { type Expense, type NewExpensePayload } from './components/gastos/types'
 import { IncomesPanel } from './components/ingresos/panel'
 import { type Income, type NewIncomePayload } from './components/ingresos/types'
 import { isSameYearMonth } from './components/shared/date-utils'
+import {
+  type MonthlySubscription,
+  type NewMonthlySubscriptionPayload,
+} from './components/subscriptions/types'
 
 export function Dashboard() {
   const [tab, setTab] = useState<'expenses' | 'income'>('expenses')
   const [expenses, setExpenses] = useState<Expense[]>([])
   const [incomeEntries, setIncomeEntries] = useState<Income[]>([])
+  const [subscriptions, setSubscriptions] = useState<MonthlySubscription[]>([])
 
   const handleAddExpense = (payload: NewExpensePayload) => {
     const newExpense: Expense = {
@@ -37,11 +43,29 @@ export function Dashboard() {
     setIncomeEntries((prev) => [newIncome, ...prev])
   }
 
+  const handleAddSubscription = (payload: NewMonthlySubscriptionPayload) => {
+    const newSubscription: MonthlySubscription = {
+      id: crypto.randomUUID(),
+      name: payload.name,
+      amount: payload.amount,
+      created_at: new Date(),
+    }
+
+    setSubscriptions((prev) => [newSubscription, ...prev])
+  }
+
   const today = new Date()
 
-  const monthlyExpenses = expenses
+  const monthlyOneTimeExpenses = expenses
     .filter((expense) => isSameYearMonth(expense.date, today))
     .reduce((sum, expense) => sum + expense.amount, 0)
+
+  const monthlySubscriptions = subscriptions.reduce(
+    (sum, subscription) => sum + subscription.amount,
+    0
+  )
+
+  const monthlyExpenses = monthlyOneTimeExpenses + monthlySubscriptions
 
   const monthlyIncome = incomeEntries
     .filter((income) => isSameYearMonth(income.date, today))
@@ -74,10 +98,21 @@ export function Dashboard() {
       <DashboardTabs value={tab} onChange={setTab} />
 
       {tab === 'expenses' ? (
-        <ExpensesPanel expenses={expenses} onAddExpense={handleAddExpense} />
+        <ExpensesPanel
+          expenses={expenses}
+          onAddExpense={handleAddExpense}
+          subscriptions={subscriptions}
+          onAddSubscription={handleAddSubscription}
+        />
       ) : (
         <IncomesPanel incomes={incomeEntries} onAddIncome={handleAddIncome} />
       )}
+
+      <MonthlyExpensesSummary
+        expenses={expenses}
+        incomes={incomeEntries}
+        subscriptions={subscriptions}
+      />
     </section>
   )
 }
