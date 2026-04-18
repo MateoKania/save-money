@@ -10,15 +10,19 @@ import {
 type ExpensesPanelProps = {
   expenses: Expense[]
   onAddExpense: (payload: NewExpensePayload) => void
+  onDeleteExpense: (expenseId: string) => void
   subscriptions: MonthlySubscription[]
   onAddSubscription: (payload: NewMonthlySubscriptionPayload) => void
+  onDeleteSubscription: (subscriptionId: string) => void
 }
 
 export function ExpensesPanel({
   expenses,
   onAddExpense,
+  onDeleteExpense,
   subscriptions,
   onAddSubscription,
+  onDeleteSubscription,
 }: ExpensesPanelProps) {
   return (
     <div className="mx-auto grid w-full max-w-5xl gap-5 lg:grid-cols-2 lg:items-start">
@@ -27,9 +31,10 @@ export function ExpensesPanel({
         <MonthlySubscriptionsPanel
           subscriptions={subscriptions}
           onAddSubscription={onAddSubscription}
+          onDeleteSubscription={onDeleteSubscription}
         />
       </div>
-      <ExpenseTable expenses={expenses} />
+      <ExpenseTable expenses={expenses} onDeleteExpense={onDeleteExpense} />
     </div>
   )
 }

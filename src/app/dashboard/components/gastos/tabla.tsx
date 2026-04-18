@@ -5,9 +5,10 @@ import { type Expense } from './types'
 
 type ExpenseTableProps = {
   expenses: Expense[]
+  onDeleteExpense: (expenseId: string) => void
 }
 
-export function ExpenseTable({ expenses }: ExpenseTableProps) {
+export function ExpenseTable({ expenses, onDeleteExpense }: ExpenseTableProps) {
   const [selectedDate, setSelectedDate] = useState('')
 
   const expensesByDay = expenses.reduce<Record<string, number>>(
@@ -88,12 +89,21 @@ export function ExpenseTable({ expenses }: ExpenseTableProps) {
                     key={`day-${expense.id}`}
                     className="flex items-center justify-between"
                   >
-                    <span className="uppercase text-xs text-color4">
-                      {expense.expense_type}
-                    </span>
-                    <span className="font-semibold">
-                      {expense.amount.toFixed(2)}€
-                    </span>
+                    <div>
+                      <span className="uppercase text-xs text-color4">
+                        {expense.expense_type}
+                      </span>
+                      <p className="font-semibold">
+                        {expense.amount.toFixed(2)}€
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onDeleteExpense(expense.id)}
+                      className="rounded-lg border border-red-200 px-2 py-1 text-xs font-semibold text-red-700 transition hover:bg-red-50"
+                    >
+                      Eliminar
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -113,9 +123,18 @@ export function ExpenseTable({ expenses }: ExpenseTableProps) {
               key={expense.id}
               className="rounded-xl border border-color3/10 bg-white/80 px-3 py-2 text-sm text-color3"
             >
-              <p className="font-semibold text-color3">
-                {expense.amount.toFixed(2)}€
-              </p>
+              <div className="flex items-start justify-between gap-3">
+                <p className="font-semibold text-color3">
+                  {expense.amount.toFixed(2)}€
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onDeleteExpense(expense.id)}
+                  className="rounded-lg border border-red-200 px-2 py-1 text-xs font-semibold text-red-700 transition hover:bg-red-50"
+                >
+                  Eliminar
+                </button>
+              </div>
               <p className="text-xs uppercase tracking-wide text-color4">
                 {expense.expense_type}
               </p>

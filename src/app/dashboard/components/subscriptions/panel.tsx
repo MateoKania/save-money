@@ -8,11 +8,13 @@ import {
 type MonthlySubscriptionsPanelProps = {
   subscriptions: MonthlySubscription[]
   onAddSubscription: (payload: NewMonthlySubscriptionPayload) => void
+  onDeleteSubscription: (subscriptionId: string) => void
 }
 
 export function MonthlySubscriptionsPanel({
   subscriptions,
   onAddSubscription,
+  onDeleteSubscription,
 }: MonthlySubscriptionsPanelProps) {
   const [name, setName] = useState('')
   const [amount, setAmount] = useState<number | null>(null)
@@ -115,8 +117,19 @@ export function MonthlySubscriptionsPanel({
               {subscriptions.map((subscription) => (
                 <tr key={subscription.id} className="border-t border-color3/10">
                   <td className="px-3 py-2">{subscription.name}</td>
-                  <td className="px-3 py-2 text-right font-semibold">
-                    {subscription.amount.toFixed(2)}€
+                  <td className="px-3 py-2">
+                    <div className="flex items-center justify-end gap-2">
+                      <span className="font-semibold">
+                        {subscription.amount.toFixed(2)}€
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onDeleteSubscription(subscription.id)}
+                        className="rounded-lg border border-red-200 px-2 py-1 text-xs font-semibold text-red-700 transition hover:bg-red-50"
+                      >
+                        Eliminar
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}

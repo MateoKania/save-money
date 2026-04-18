@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { DashboardSummary } from './components/dashboard-summary'
 import { DashboardTabs } from './components/dashboard-tabs'
@@ -14,12 +14,138 @@ import {
   type MonthlySubscription,
   type NewMonthlySubscriptionPayload,
 } from './components/subscriptions/types'
+import {
+  createExpense,
+  createIncome,
+  createMonthlySubscription,
+  deleteExpense,
+  deleteIncome,
+  deleteMonthlySubscription,
+  fetchDashboardData,
+} from '@/lib/supabase-data'
+import {
+  fetchSupabaseUserLabel,
+  getStoredSupabaseAccessToken,
+  getStoredSupabaseUserLabel,
+  hydrateSupabaseOAuthSessionFromUrl,
+  setStoredSupabaseUserLabel,
+} from '@/lib/supabase-auth'
 
 export function Dashboard() {
   const [tab, setTab] = useState<'expenses' | 'income'>('expenses')
   const [expenses, setExpenses] = useState<Expense[]>([])
   const [incomeEntries, setIncomeEntries] = useState<Income[]>([])
   const [subscriptions, setSubscriptions] = useState<MonthlySubscription[]>([])
+  const [isHydrating, setIsHydrating] = useState(true)
+  const [syncError, setSyncError] = useState('')
+  const [userLabel, setUserLabel] = useState('Usuario')
+
+  useEffect(() => {
+    hydrateSupabaseOAuthSessionFromUrl()
+
+    const accessToken = getStoredSupabaseAccessToken()
+    const storedLabel = getStoredSupabaseUserLabel()
+
+    setUserLabel(storedLabel || 'Usuario')
+
+    if (!accessToken) {
+      setIsHydrating(false)
+      return
+    }
+
+    const token = accessToken
+
+    void fetchSupabaseUserLabel(token).then((remoteLabel) => {
+      if (!remoteLabel) {
+        return
+      }
+
+      setUserLabel(remoteLabel)
+      setStoredSupabaseUserLabel(remoteLabel)
+    })
+
+    async function hydrateFromSupabase() {
+      try {
+        setSyncError('')
+        const data = await fetchDashboardData(token)
+        setExpenses(data.expenses)
+        setIncomeEntries(data.incomes)
+        setSubscriptions(data.subscriptions)
+      } catch (error) {
+        const message =
+          error instanceof Error
+            ? error.message
+            : 'No se pudieron cargar tus datos desde Supabase.'
+        setSyncError(message)
+      } finally {
+        setIsHydrating(false)
+      }
+    }
+
+    void hydrateFromSupabase()
+  }, [])
+
+  const syncExpenseToSupabase = async (expense: Expense) => {
+    const accessToken = getStoredSupabaseAccessToken()
+
+    if (!accessToken) {
+      return
+    }
+
+    await createExpense(accessToken, expense)
+  }
+
+  const syncIncomeToSupabase = async (income: Income) => {
+    const accessToken = getStoredSupabaseAccessToken()
+
+    if (!accessToken) {
+      return
+    }
+
+    await createIncome(accessToken, income)
+  }
+
+  const syncSubscriptionToSupabase = async (
+    subscription: MonthlySubscription
+  ) => {
+    const accessToken = getStoredSupabaseAccessToken()
+
+    if (!accessToken) {
+      return
+    }
+
+    await createMonthlySubscription(accessToken, subscription)
+  }
+
+  const syncDeleteExpenseToSupabase = async (expenseId: string) => {
+    const accessToken = getStoredSupabaseAccessToken()
+
+    if (!accessToken) {
+      return
+    }
+
+    await deleteExpense(accessToken, expenseId)
+  }
+
+  const syncDeleteIncomeToSupabase = async (incomeId: string) => {
+    const accessToken = getStoredSupabaseAccessToken()
+
+    if (!accessToken) {
+      return
+    }
+
+    await deleteIncome(accessToken, incomeId)
+  }
+
+  const syncDeleteSubscriptionToSupabase = async (subscriptionId: string) => {
+    const accessToken = getStoredSupabaseAccessToken()
+
+    if (!accessToken) {
+      return
+    }
+
+    await deleteMonthlySubscription(accessToken, subscriptionId)
+  }
 
   const handleAddExpense = (payload: NewExpensePayload) => {
     const newExpense: Expense = {
@@ -30,6 +156,13 @@ export function Dashboard() {
       description: payload.description,
       expense_type: payload.expense_type,
     }
+
+    void syncExpenseToSupabase(newExpense).catch((error) => {
+      const message =
+        error instanceof Error ? error.message : 'No se pudo guardar el gasto.'
+      setSyncError(message)
+    })
+
     setExpenses((prev) => [newExpense, ...prev])
   }
 
@@ -40,6 +173,15 @@ export function Dashboard() {
       date: payload.date,
       created_at: new Date(),
     }
+
+    void syncIncomeToSupabase(newIncome).catch((error) => {
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'No se pudo guardar el ingreso.'
+      setSyncError(message)
+    })
+
     setIncomeEntries((prev) => [newIncome, ...prev])
   }
 
@@ -51,7 +193,51 @@ export function Dashboard() {
       created_at: new Date(),
     }
 
+    void syncSubscriptionToSupabase(newSubscription).catch((error) => {
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'No se pudo guardar la suscripción.'
+      setSyncError(message)
+    })
+
     setSubscriptions((prev) => [newSubscription, ...prev])
+  }
+
+  const handleDeleteExpense = (expenseId: string) => {
+    void syncDeleteExpenseToSupabase(expenseId).catch((error) => {
+      const message =
+        error instanceof Error ? error.message : 'No se pudo eliminar el gasto.'
+      setSyncError(message)
+    })
+
+    setExpenses((prev) => prev.filter((expense) => expense.id !== expenseId))
+  }
+
+  const handleDeleteIncome = (incomeId: string) => {
+    void syncDeleteIncomeToSupabase(incomeId).catch((error) => {
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'No se pudo eliminar el ingreso.'
+      setSyncError(message)
+    })
+
+    setIncomeEntries((prev) => prev.filter((income) => income.id !== incomeId))
+  }
+
+  const handleDeleteSubscription = (subscriptionId: string) => {
+    void syncDeleteSubscriptionToSupabase(subscriptionId).catch((error) => {
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'No se pudo eliminar la suscripción.'
+      setSyncError(message)
+    })
+
+    setSubscriptions((prev) =>
+      prev.filter((subscription) => subscription.id !== subscriptionId)
+    )
   }
 
   const today = new Date()
@@ -83,10 +269,25 @@ export function Dashboard() {
           <h1 className="mt-2 text-3xl font-black tracking-tight text-color3 sm:text-4xl">
             Tu Dashboard
           </h1>
+          <p className="mt-2 text-sm font-semibold text-color3">
+            Usuario: <span className="text-color1">{userLabel}</span>
+          </p>
           <p className="mt-2 max-w-2xl text-sm text-color4 sm:text-base">
             Controla ingresos y gastos con una vista mensual clara y detalle
             diario.
           </p>
+
+          {isHydrating ? (
+            <p className="mt-3 text-sm font-medium text-color4">
+              Cargando datos de tu cuenta...
+            </p>
+          ) : null}
+
+          {syncError ? (
+            <p className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+              {syncError}
+            </p>
+          ) : null}
         </div>
       </div>
 
@@ -101,11 +302,17 @@ export function Dashboard() {
         <ExpensesPanel
           expenses={expenses}
           onAddExpense={handleAddExpense}
+          onDeleteExpense={handleDeleteExpense}
           subscriptions={subscriptions}
           onAddSubscription={handleAddSubscription}
+          onDeleteSubscription={handleDeleteSubscription}
         />
       ) : (
-        <IncomesPanel incomes={incomeEntries} onAddIncome={handleAddIncome} />
+        <IncomesPanel
+          incomes={incomeEntries}
+          onAddIncome={handleAddIncome}
+          onDeleteIncome={handleDeleteIncome}
+        />
       )}
 
       <MonthlyExpensesSummary
