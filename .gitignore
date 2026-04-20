@@ -9,7 +9,9 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
-
+.py
+docs/app-documentation.md
+/docs
 # testing
 /coverage
 

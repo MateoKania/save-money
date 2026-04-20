@@ -1,5 +1,5 @@
 import { IncomeInput } from './input'
-import { IncomeTable } from './tabla'
+import { IncomeTable } from './table'
 import { type Income, type NewIncomePayload } from './types'
 
 type IncomesPanelProps = {

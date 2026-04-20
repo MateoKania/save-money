@@ -1,5 +1,5 @@
 import { ExpenseInput } from './input'
-import { ExpenseTable } from './tabla'
+import { ExpenseTable } from './table'
 import { type Expense, type NewExpensePayload } from './types'
 import { MonthlySubscriptionsPanel } from '../subscriptions/panel'
 import {

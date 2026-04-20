@@ -1,5 +1,5 @@
-import { type Expense } from '@/app/dashboard/components/gastos/types'
-import { type Income } from '@/app/dashboard/components/ingresos/types'
+import { type Expense } from '@/app/dashboard/components/bills/types'
+import { type Income } from '@/app/dashboard/components/income/types'
 import { type MonthlySubscription } from '@/app/dashboard/components/subscriptions/types'
 
 type DashboardData = {

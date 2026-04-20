@@ -5,10 +5,10 @@ import { useEffect, useState } from 'react'
 import { DashboardSummary } from './components/dashboard-summary'
 import { DashboardTabs } from './components/dashboard-tabs'
 import { MonthlyExpensesSummary } from './components/monthly-expenses-summary'
-import { ExpensesPanel } from './components/gastos/panel'
-import { type Expense, type NewExpensePayload } from './components/gastos/types'
-import { IncomesPanel } from './components/ingresos/panel'
-import { type Income, type NewIncomePayload } from './components/ingresos/types'
+import { ExpensesPanel } from './components/bills/panel'
+import { type Expense, type NewExpensePayload } from './components/bills/types'
+import { IncomesPanel } from './components/income/panel'
+import { type Income, type NewIncomePayload } from './components/income/types'
 import { isSameYearMonth } from './components/shared/date-utils'
 import {
   type MonthlySubscription,
@@ -31,7 +31,7 @@ import {
   setStoredSupabaseUserLabel,
 } from '@/lib/supabase-auth'
 
-export function Dashboard() {
+export default function Dashboard() {
   const [tab, setTab] = useState<'expenses' | 'income'>('expenses')
   const [expenses, setExpenses] = useState<Expense[]>([])
   const [incomeEntries, setIncomeEntries] = useState<Income[]>([])

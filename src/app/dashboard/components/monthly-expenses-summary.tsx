@@ -1,5 +1,5 @@
-import { type Expense } from './gastos/types'
-import { type Income } from './ingresos/types'
+import { type Expense } from './bills/types'
+import { type Income } from './income/types'
 import { type MonthlySubscription } from './subscriptions/types'
 
 type MonthlyExpensesSummaryProps = {

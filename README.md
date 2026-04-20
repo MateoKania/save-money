@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Save Money
 
-## Getting Started
+Aplicación web para gestión de finanzas personales con autenticación de usuario y sincronización en Supabase.
 
-First, run the development server:
+## Qué hace
+
+Save Money permite:
+
+- Registrar gastos variables.
+- Registrar ingresos.
+- Registrar suscripciones mensuales (gastos fijos).
+- Ver resumen mensual de ingresos, gastos y balance.
+- Iniciar sesión con email/contraseña o Google.
+- Sincronizar datos por usuario autenticado.
+
+## Stack
+
+- **Next.js 16** (App Router)
+- **React 19**
+- **TypeScript**
+- **Tailwind CSS v4**
+- **Supabase** (Auth + REST API)
+
+## Requisitos
+
+- Node.js 20+
+- npm 10+
+- Proyecto Supabase con tablas y Auth configurados
+
+## Instalación
+
+1. Clonar repositorio.
+2. Instalar dependencias:
+
+```bash
+npm install
+```
+
+3. Crear `.env.local` en la raíz con:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=tu_url_de_supabase
+NEXT_PUBLIC_SUPABASE_ANON_KEY=tu_anon_key
+```
+
+4. Levantar en desarrollo:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Abrir en navegador:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`http://localhost:3000`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+- `npm run dev` → servidor de desarrollo
+- `npm run build` → build de producción
+- `npm run start` → servidor de producción
+- `npm run lint` → análisis estático con ESLint
+- `npm run format` → formateo con Prettier
+- `npm run format:check` → validación de formato
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura del proyecto
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```txt
+src/
+  app/
+    page.tsx
+    layout.tsx
+    globals.css
+    login/page.tsx
+    registro/page.tsx
+    auth/callback/page.tsx
+    navbar/
+    dashboard/
+  lib/
+    supabase-auth.ts
+    supabase-data.ts
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Modelo funcional
 
-## Deploy on Vercel
+### Autenticación
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Login por email/contraseña contra Supabase Auth.
+- Login con Google OAuth y callback en `/auth/callback`.
+- Persistencia de tokens en `localStorage`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Datos del dashboard
+
+La app trabaja con 3 conjuntos de datos:
+
+- `expenses`
+- `incomes`
+- `monthly_subscriptions`
+
+En modo autenticado:
+
+- Hidrata datos al cargar.
+- Crea y elimina registros en Supabase.
+- Mantiene UI reactiva con actualización inmediata.
+
+## Variables de entorno
+
+Variables obligatorias:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+Si faltan, las capas de auth/datos lanzan error de configuración.
+
+## Estado actual
+
+- Flujo de autenticación implementado.
+- Dashboard funcional para ingresos/gastos/suscripciones.
+- Sincronización remota con Supabase activa.
+
+## Mejoras futuras sugeridas
+
+- Tests unitarios de lógica financiera y utilidades de fecha.
+- Rollback de operaciones optimistas cuando falle la sync.
+- Documentar SQL/RLS de Supabase en detalle.
+- Exportación de reportes (CSV/PDF) desde UI.
+
+## Documentación adicional
+
+En `docs/` tienes documentación ampliada del proyecto.
