@@ -16,6 +16,7 @@ import {
 
 export function Navbar() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
+
   const [userLabel, setUserLabel] = useState('Usuario')
 
   useEffect(() => {
@@ -23,9 +24,11 @@ export function Navbar() {
       hydrateSupabaseOAuthSessionFromUrl()
 
       const accessToken = getStoredSupabaseAccessToken()
+
       const storedLabel = getStoredSupabaseUserLabel()
 
       setIsLoggedIn(Boolean(accessToken))
+
       setUserLabel(storedLabel || 'Usuario')
 
       if (accessToken && (!storedLabel || storedLabel === 'Usuario')) {
@@ -35,6 +38,7 @@ export function Navbar() {
           }
 
           setUserLabel(remoteLabel)
+
           setStoredSupabaseUserLabel(remoteLabel)
         })
       }
@@ -53,10 +57,12 @@ export function Navbar() {
     }
 
     window.addEventListener('storage', handleStorage)
+
     window.addEventListener('supabase-auth-changed', handleAuthChanged)
 
     return () => {
       window.removeEventListener('storage', handleStorage)
+
       window.removeEventListener('supabase-auth-changed', handleAuthChanged)
     }
   }, [])

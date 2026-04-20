@@ -8,7 +8,7 @@ import { Navbar } from '../navbar/navbar'
 import {
   saveSupabaseSessionTokens,
   signUpWithSupabasePassword,
-} from '@/lib/supabase-auth'
+} from '../../lib/supabase-auth'
 
 export default function RegisterPage() {
   const router = useRouter()

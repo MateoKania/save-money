@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 import { toISODate } from '../shared/date-utils'
-import { EXPENSE_TYPES } from './constants'
+import { EXPENSE_OPTIONS } from './constants'
 import { type ExpenseType, type NewExpensePayload } from './types'
 
 type InputProps = {
@@ -12,7 +12,7 @@ export function ExpenseInput({ onSubmitExpense }: InputProps) {
   const [amount, setAmount] = useState<number | null>(null)
   const [date, setDate] = useState(() => toISODate(new Date()))
   const [description, setDescription] = useState('')
-  const [expenseType, setExpenseType] = useState<ExpenseType>('other')
+  const [expenseType, setExpenseType] = useState<ExpenseType>('otro')
 
   function saveExpense() {
     const parsedAmount = Number(amount)
@@ -81,9 +81,9 @@ export function ExpenseInput({ onSubmitExpense }: InputProps) {
             }
             className="mt-1 w-full rounded-xl border border-color3/15 bg-white/80 px-3 py-2.5 text-color3 outline-none transition focus:border-color1 focus:ring-2 focus:ring-color1/25"
           >
-            {EXPENSE_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {type}
+            {EXPENSE_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
               </option>
             ))}
           </select>
