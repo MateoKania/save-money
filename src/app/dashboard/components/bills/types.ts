@@ -1,4 +1,4 @@
-export type ExpenseType = 'travel' | 'food' | 'fuel' | 'otro'
+export type ExpenseType = 'travel' | 'food' | 'fuel' | 'other'
 
 export type Expense = {
   id: string

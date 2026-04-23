@@ -276,6 +276,12 @@ export default function Dashboard() {
             Controla ingresos y gastos con una vista mensual clara y detalle
             diario.
           </p>
+          {userLabel === "Usuario" && <p className="mt-2 max-w-2xl text-sm text-color3 sm:text-base border-red-300 bg-red-100 rounded-2xl p-2 border-2
+           ">
+           Para Guardar tus datos debes registrarte y entrar en tu cuenta, mientras tanto puedes probar la app sin problema.
+          </p> }
+
+          
 
           {isHydrating ? (
             <p className="mt-3 text-sm font-medium text-color4">

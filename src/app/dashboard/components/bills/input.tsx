@@ -12,7 +12,7 @@ export function ExpenseInput({ onSubmitExpense }: InputProps) {
   const [amount, setAmount] = useState<number | null>(null)
   const [date, setDate] = useState(() => toISODate(new Date()))
   const [description, setDescription] = useState('')
-  const [expenseType, setExpenseType] = useState<ExpenseType>('otro')
+  const [expenseType, setExpenseType] = useState<ExpenseType>('other')
 
   function saveExpense() {
     const parsedAmount = Number(amount)

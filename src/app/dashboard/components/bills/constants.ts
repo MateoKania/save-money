@@ -7,7 +7,7 @@ export const EXPENSE_OPTIONS: ReadonlyArray<{
   { value: 'travel', label: 'Viaje' },
   { value: 'food', label: 'Comida' },
   { value: 'fuel', label: 'Combustible' },
-  { value: 'otro', label: 'Otro' },
+  { value: 'other', label: 'Otro' },
 ]
 
 export const EXPENSE_TYPES: ExpenseType[] = EXPENSE_OPTIONS.map(
