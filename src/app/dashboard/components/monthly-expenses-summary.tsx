@@ -115,7 +115,7 @@ export function MonthlyExpensesSummary({
 
   return (
     <section className="mx-auto mt-5 w-full max-w-5xl rounded-3xl border border-color3/15 bg-color5/85 p-5 shadow-[0_16px_28px_-24px_rgba(18,25,41,0.7)] backdrop-blur sm:p-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 className="text-xl font-black tracking-tight text-color3">
             Resumen de gastos por mes
@@ -126,7 +126,7 @@ export function MonthlyExpensesSummary({
           </p>
         </div>
         {sortedYears.length > 0 && (
-          <label className="flex items-center gap-2 text-sm font-medium text-color3">
+          <label className="flex items-center gap-2 text-sm font-medium text-color3 sm:justify-end">
             <span>Filtrar por año:</span>
             <select
               value={selectedYear}
@@ -149,62 +149,151 @@ export function MonthlyExpensesSummary({
           Aún no hay datos mensuales para mostrar.
         </p>
       ) : (
-        <div className="mt-4 overflow-hidden rounded-xl border border-color3/10 bg-white/80">
-          <table className="w-full text-sm text-color3">
-            <thead className="bg-color2/30 text-xs uppercase tracking-wide text-color4">
-              <tr>
-                <th className="px-3 py-2 text-left">Mes</th>
-                <th className="px-3 py-2 text-right">Ingresos</th>
-                <th className="px-3 py-2 text-right">Gasto variable</th>
-                <th className="px-3 py-2 text-right">Suscripciones</th>
-                <th className="px-3 py-2 text-right">Total gastos</th>
-                <th className="px-3 py-2 text-right">Balance</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.month} className="border-t border-color3/10">
-                  <td className="px-3 py-2 capitalize">
+        <>
+          <div className="mt-4 space-y-3 sm:hidden">
+            {rows.map((row) => (
+              <div
+                key={row.month}
+                className="rounded-xl border border-color3/10 bg-white/80 p-4"
+              >
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="text-base font-semibold text-color3">
                     {formatMonthLabel(row.month)}
-                  </td>
-                  <td className="px-3 py-2 text-right">
-                    {row.incomeTotal.toFixed(2)}€
-                  </td>
-                  <td className="px-3 py-2 text-right">
-                    {row.expensesTotal.toFixed(2)}€
-                  </td>
-                  <td className="px-3 py-2 text-right">
-                    {row.subscriptionsTotal.toFixed(2)}€
-                  </td>
-                  <td className="px-3 py-2 text-right font-semibold">
-                    {row.totalExpenses.toFixed(2)}€
-                  </td>
-                  <td className="px-3 py-2 text-right font-semibold">
+                  </span>
+                  <span
+                    className={`text-base font-bold ${
+                      row.balance >= 0 ? 'text-green-600' : 'text-red-600'
+                    }`}
+                  >
                     {row.balance.toFixed(2)}€
+                  </span>
+                </div>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-color4">Ingresos</span>
+                    <span className="font-medium text-color3">
+                      {row.incomeTotal.toFixed(2)}€
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-color4">Gasto variable</span>
+                    <span className="font-medium text-color3">
+                      {row.expensesTotal.toFixed(2)}€
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-color4">Suscripciones</span>
+                    <span className="font-medium text-color3">
+                      {row.subscriptionsTotal.toFixed(2)}€
+                    </span>
+                  </div>
+                  <div className="flex justify-between border-t border-color3/10 pt-2">
+                    <span className="font-semibold text-color3">
+                      Total gastos
+                    </span>
+                    <span className="font-bold text-color3">
+                      {row.totalExpenses.toFixed(2)}€
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+            <div className="rounded-xl border-2 border-color3/30 bg-color2/20 p-4">
+              <div className="mb-3 flex items-center justify-between">
+                <span className="text-base font-bold text-color3">Total</span>
+                <span
+                  className={`text-base font-bold ${
+                    totals.balance >= 0 ? 'text-green-600' : 'text-red-600'
+                  }`}
+                >
+                  {totals.balance.toFixed(2)}€
+                </span>
+              </div>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-color4">Ingresos</span>
+                  <span className="font-bold text-color3">
+                    {totals.incomeTotal.toFixed(2)}€
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-color4">Gasto variable</span>
+                  <span className="font-bold text-color3">
+                    {totals.expensesTotal.toFixed(2)}€
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-color4">Suscripciones</span>
+                  <span className="font-bold text-color3">
+                    {totals.subscriptionsTotal.toFixed(2)}€
+                  </span>
+                </div>
+                <div className="flex justify-between border-t border-color3/30 pt-2">
+                  <span className="font-bold text-color3">Total gastos</span>
+                  <span className="font-bold text-color3">
+                    {totals.totalExpenses.toFixed(2)}€
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="hidden mt-4 overflow-hidden rounded-xl border border-color3/10 bg-white/80 sm:block">
+            <table className="w-full text-sm text-color3">
+              <thead className="bg-color2/30 text-xs uppercase tracking-wide text-color4">
+                <tr>
+                  <th className="px-3 py-2 text-left">Mes</th>
+                  <th className="px-3 py-2 text-right">Ingresos</th>
+                  <th className="px-3 py-2 text-right">Gasto variable</th>
+                  <th className="px-3 py-2 text-right">Suscripciones</th>
+                  <th className="px-3 py-2 text-right">Total gastos</th>
+                  <th className="px-3 py-2 text-right">Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.month} className="border-t border-color3/10">
+                    <td className="px-3 py-2 capitalize">
+                      {formatMonthLabel(row.month)}
+                    </td>
+                    <td className="px-3 py-2 text-right">
+                      {row.incomeTotal.toFixed(2)}€
+                    </td>
+                    <td className="px-3 py-2 text-right">
+                      {row.expensesTotal.toFixed(2)}€
+                    </td>
+                    <td className="px-3 py-2 text-right">
+                      {row.subscriptionsTotal.toFixed(2)}€
+                    </td>
+                    <td className="px-3 py-2 text-right font-semibold">
+                      {row.totalExpenses.toFixed(2)}€
+                    </td>
+                    <td className="px-3 py-2 text-right font-semibold">
+                      {row.balance.toFixed(2)}€
+                    </td>
+                  </tr>
+                ))}
+                <tr className="border-t-2 border-color3/30 bg-color2/20 font-bold">
+                  <td className="px-3 py-2">Total</td>
+                  <td className="px-3 py-2 text-right">
+                    {totals.incomeTotal.toFixed(2)}€
+                  </td>
+                  <td className="px-3 py-2 text-right">
+                    {totals.expensesTotal.toFixed(2)}€
+                  </td>
+                  <td className="px-3 py-2 text-right">
+                    {totals.subscriptionsTotal.toFixed(2)}€
+                  </td>
+                  <td className="px-3 py-2 text-right">
+                    {totals.totalExpenses.toFixed(2)}€
+                  </td>
+                  <td className="px-3 py-2 text-right">
+                    {totals.balance.toFixed(2)}€
                   </td>
                 </tr>
-              ))}
-              <tr className="border-t-2 border-color3/30 bg-color2/20 font-bold">
-                <td className="px-3 py-2">Total</td>
-                <td className="px-3 py-2 text-right">
-                  {totals.incomeTotal.toFixed(2)}€
-                </td>
-                <td className="px-3 py-2 text-right">
-                  {totals.expensesTotal.toFixed(2)}€
-                </td>
-                <td className="px-3 py-2 text-right">
-                  {totals.subscriptionsTotal.toFixed(2)}€
-                </td>
-                <td className="px-3 py-2 text-right">
-                  {totals.totalExpenses.toFixed(2)}€
-                </td>
-                <td className="px-3 py-2 text-right">
-                  {totals.balance.toFixed(2)}€
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </section>
   )
