@@ -6,6 +6,7 @@ import { DashboardSummary } from './components/dashboard-summary'
 import { DashboardTabs } from './components/dashboard-tabs'
 import { MonthlyExpensesSummary } from './components/monthly-expenses-summary'
 import { ExpensesPanel } from './components/bills/dashboard'
+import { ExpenseTable } from './components/bills/table'
 import { type Expense, type NewExpensePayload } from './components/bills/types'
 import { IncomesPanel } from './components/income/panel'
 import { type Income, type NewIncomePayload } from './components/income/types'
@@ -32,7 +33,9 @@ import {
 } from '@/lib/supabase-auth'
 
 export default function Dashboard() {
-  const [tab, setTab] = useState<'expenses' | 'income'>('expenses')
+  const [tab, setTab] = useState<'expenses' | 'income' | 'monthly' | 'history'>(
+    'expenses'
+  )
   const [expenses, setExpenses] = useState<Expense[]>([])
   const [incomeEntries, setIncomeEntries] = useState<Income[]>([])
   const [subscriptions, setSubscriptions] = useState<MonthlySubscription[]>([])
@@ -276,12 +279,15 @@ export default function Dashboard() {
             Controla ingresos y gastos con una vista mensual clara y detalle
             diario.
           </p>
-          {userLabel === "Usuario" && <p className="mt-2 max-w-2xl text-sm text-color3 sm:text-base border-red-300 bg-red-100 rounded-2xl p-2 border-2
-           ">
-           Para Guardar tus datos debes registrarte y entrar en tu cuenta, mientras tanto puedes probar la app sin problema.
-          </p> }
-
-          
+          {userLabel === 'Usuario' && (
+            <p
+              className="mt-2 max-w-2xl text-sm text-color3 sm:text-base border-red-300 bg-red-100 rounded-2xl p-2 border-2
+           "
+            >
+              Para Guardar tus datos debes registrarte y entrar en tu cuenta,
+              mientras tanto puedes probar la app sin problema.
+            </p>
+          )}
 
           {isHydrating ? (
             <p className="mt-3 text-sm font-medium text-color4">
@@ -313,19 +319,26 @@ export default function Dashboard() {
           onAddSubscription={handleAddSubscription}
           onDeleteSubscription={handleDeleteSubscription}
         />
-      ) : (
+      ) : tab === 'income' ? (
         <IncomesPanel
           incomes={incomeEntries}
           onAddIncome={handleAddIncome}
           onDeleteIncome={handleDeleteIncome}
         />
+      ) : tab === 'monthly' ? (
+        <MonthlyExpensesSummary
+          expenses={expenses}
+          incomes={incomeEntries}
+          subscriptions={subscriptions}
+        />
+      ) : (
+        <div className="mx-auto w-full max-w-5xl">
+          <ExpenseTable
+            expenses={expenses}
+            onDeleteExpense={handleDeleteExpense}
+          />
+        </div>
       )}
-
-      <MonthlyExpensesSummary
-        expenses={expenses}
-        incomes={incomeEntries}
-        subscriptions={subscriptions}
-      />
     </section>
   )
 }

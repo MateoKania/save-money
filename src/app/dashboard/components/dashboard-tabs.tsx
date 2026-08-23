@@ -1,4 +1,4 @@
-type DashboardTab = 'expenses' | 'income'
+type DashboardTab = 'expenses' | 'income' | 'monthly' | 'history'
 
 type DashboardTabsProps = {
   value: DashboardTab
@@ -29,6 +29,28 @@ export function DashboardTabs({ value, onChange }: DashboardTabsProps) {
         }`}
       >
         Ingresos
+      </button>
+      <button
+        type="button"
+        onClick={() => onChange('monthly')}
+        className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition ${
+          value === 'monthly'
+            ? 'bg-color3 text-color5 shadow-[0_6px_18px_-10px_rgba(18,25,41,0.7)]'
+            : 'bg-color5/70 text-color4 hover:bg-color2/30 hover:text-color3'
+        }`}
+      >
+        Datos por mes
+      </button>
+      <button
+        type="button"
+        onClick={() => onChange('history')}
+        className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition ${
+          value === 'history'
+            ? 'bg-color3 text-color5 shadow-[0_6px_18px_-10px_rgba(18,25,41,0.7)]'
+            : 'bg-color5/70 text-color4 hover:bg-color2/30 hover:text-color3'
+        }`}
+      >
+        Historial gastos
       </button>
     </div>
   )
